@@ -12,7 +12,8 @@ import time
 import logging
 from pathlib import Path
 from datetime import datetime
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 # ─── Configuration ────────────────────────────────────────────────────────────
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -36,13 +37,17 @@ def get_gemini_model():
     if not GEMINI_API_KEY:
         raise EnvironmentError("GEMINI_API_KEY not set. Export it before running.")
     genai.configure(api_key=GEMINI_API_KEY)
-    return genai.GenerativeModel("gemini-1.5-flash")  # Free tier model
+ client = genai.Client(api_key=GEMINI_API_KEY)
+return client
 
 def call_gemini(model, prompt: str, retries: int = 3) -> str:
     for attempt in range(retries):
         try:
-            response = model.generate_content(prompt)
-            return response.text
+response = model.models.generate_content(
+    model="gemini-2.0-flash",
+    contents=prompt
+)
+return response.text
         except Exception as e:
             log.warning(f"Gemini attempt {attempt+1} failed: {e}")
             time.sleep(2 ** attempt)
