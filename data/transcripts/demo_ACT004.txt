@@ -1,0 +1,31 @@
+DEMO CALL TRANSCRIPT - Account ACT004
+Company: BlueSky HVAC Solutions
+Date: 2024-01-17
+
+Sales Rep: Great to meet you. What's your situation?
+
+Client (Rachel Kim, Office Manager): We're an HVAC company in Seattle, Washington. Commercial clients mostly — office buildings, restaurants, retail. We have maybe 20 techs. Our issue is the weekend — nobody in the office and calls pile up.
+
+Sales Rep: What's an emergency call for HVAC?
+
+Client: A complete heating failure in winter, or a cooling failure in a data center or restaurant. Those need same-day response.
+
+Sales Rep: Non-emergency?
+
+Client: Filter changes, routine servicing, system installs. Schedule during the week.
+
+Sales Rep: Business hours?
+
+Client: Monday through Friday, 8am to 5pm Pacific time.
+
+Sales Rep: Emergency routing?
+
+Client: Our on-call manager is at 206-555-0400. Give it 30 seconds. Backup is 206-555-0450. If both fail, take a message and promise a callback within 2 hours.
+
+Sales Rep: Software or integrations?
+
+Client: We use ServiceTrade and it's fine to create jobs there for non-emergency bookings.
+
+Sales Rep: Anything special?
+
+Client: We serve a lot of restaurants — they're very stressed when equipment goes down. The agent should sound calm and reassuring.

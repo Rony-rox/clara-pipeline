@@ -1,0 +1,27 @@
+ONBOARDING CALL TRANSCRIPT - Account ACT002
+Company: Guardian Alarm Systems
+Date: 2024-01-27
+
+Onboarding Rep: Confirming business hours: Monday–Saturday, 7am–6pm Mountain?
+
+Client (Sandra): Yes, that's right.
+
+Onboarding Rep: Emergency line 602-555-0200, 45 second timeout, then 602-555-0250?
+
+Client: Actually the backup number changed. It's now 602-555-0260. And if both fail, don't say email — just say "Our on-call team has been alerted and will call you back within 30 minutes."
+
+Onboarding Rep: Got it. ServiceTrade — OK to create jobs for non-emergency scheduling?
+
+Client: Yes, that's fine. But mark them as "Pending Confirmation" status.
+
+Onboarding Rep: Address?
+
+Client: 1200 E Camelback Rd, Phoenix AZ 85014.
+
+Onboarding Rep: Anything to add to emergency definitions?
+
+Client: Yes — add "complete loss of monitoring signal" as an emergency. That means our monitoring center lost contact with the panel.
+
+Onboarding Rep: Anything else?
+
+Client: Clara should always verify the caller's account number if they have one before transferring. It helps our techs.

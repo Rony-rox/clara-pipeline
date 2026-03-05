@@ -1,0 +1,31 @@
+DEMO CALL TRANSCRIPT - Account ACT005
+Company: Pinnacle Sprinkler Co.
+Date: 2024-01-19
+
+Sales Rep: Tell me about your business.
+
+Client (Tony Marsh, Owner): We're a sprinkler contractor in Miami, Florida. Residential and commercial. About 15 techs. Our problem is we get flooded with calls during storm season — burst pipes, failed heads, that kind of thing.
+
+Sales Rep: Emergency definition?
+
+Client: Active water flow from a sprinkler head or pipe, or a triggered fire suppression system. Needs immediate response.
+
+Sales Rep: Non-emergency?
+
+Client: Annual inspections, new installs, compliance certifications. Normal business.
+
+Sales Rep: Business hours?
+
+Client: Monday to Friday, 8am to 5pm Eastern time.
+
+Sales Rep: Emergency routing?
+
+Client: Main line is 305-555-0500, on-call tech is Tony himself. If no answer in 30 seconds, try the office manager Maria at 305-555-0550. If that fails, tell them to stay clear of the area and we'll be there within the hour.
+
+Sales Rep: Software?
+
+Client: ServiceTrade, but never create sprinkler jobs automatically — same as others you've probably seen.
+
+Sales Rep: Anything else?
+
+Client: Many of our customers speak Spanish. It would be great if the agent could handle Spanish calls too.

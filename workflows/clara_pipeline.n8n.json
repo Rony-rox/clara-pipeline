@@ -1,0 +1,170 @@
+{
+  "name": "Clara Pipeline - Demo + Onboarding",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start-node",
+      "name": "Start",
+      "type": "n8n-nodes-base.start",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Discover all demo transcripts from input directory\n// In production, this reads from /data/transcripts/\n// Replace with your actual file paths or S3/Drive input\n\nconst accounts = [\n  { account_id: 'ACT001', demo_file: 'demo_ACT001.txt', onboarding_file: 'onboarding_ACT001.txt' },\n  { account_id: 'ACT002', demo_file: 'demo_ACT002.txt', onboarding_file: 'onboarding_ACT002.txt' },\n  { account_id: 'ACT003', demo_file: 'demo_ACT003.txt', onboarding_file: 'onboarding_ACT003.txt' },\n  { account_id: 'ACT004', demo_file: 'demo_ACT004.txt', onboarding_file: 'onboarding_ACT004.txt' },\n  { account_id: 'ACT005', demo_file: 'demo_ACT005.txt', onboarding_file: 'onboarding_ACT005.txt' }\n];\n\nreturn accounts.map(a => ({ json: a }));"
+      },
+      "id": "discover-accounts",
+      "name": "Discover Accounts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Read transcript file content\n// In production: use filesystem or HTTP node to fetch file\n// For local use, this is a placeholder — Python script handles actual file I/O\n\nconst accountId = $input.item.json.account_id;\nconst demoFile = $input.item.json.demo_file;\n\nreturn [{ json: { account_id: accountId, file: demoFile, stage: 'demo' } }];"
+      },
+      "id": "read-demo-transcript",
+      "name": "Read Demo Transcript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [640, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "key", "value": "={{ $env.GEMINI_API_KEY }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contents",
+              "value": "=[{ \"parts\": [{ \"text\": \"Extract structured account memo JSON from this transcript. Account ID: {{ $json.account_id }}. Return only valid JSON. Transcript: {{ $json.transcript }}\" }] }]"
+            }
+          ]
+        }
+      },
+      "id": "gemini-extract-memo",
+      "name": "Gemini: Extract Account Memo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [840, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Gemini response and structure account memo\nconst response = $input.item.json;\nconst text = response.candidates?.[0]?.content?.parts?.[0]?.text || '{}';\n\nlet memo;\ntry {\n  const cleaned = text.replace(/```json\\n?/g, '').replace(/\\n?```/g, '').trim();\n  memo = JSON.parse(cleaned);\n} catch(e) {\n  return [{ json: { error: 'JSON parse failed', raw: text.substring(0, 200) } }];\n}\n\nmemo.pipeline_version = 'v1';\nmemo.created_at = new Date().toISOString();\n\nreturn [{ json: memo }];"
+      },
+      "id": "parse-memo-v1",
+      "name": "Parse Account Memo v1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1040, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "key", "value": "={{ $env.GEMINI_API_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "contents",
+              "value": "=[{ \"parts\": [{ \"text\": \"Generate a Clara voice agent system prompt for {{ $json.company_name }}. Config: {{ JSON.stringify($json) }}. Include business hours flow and after-hours flow. Sound professional and warm.\" }] }]"
+            }
+          ]
+        }
+      },
+      "id": "gemini-generate-prompt",
+      "name": "Gemini: Generate Agent Prompt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1240, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build final Retell Agent Spec\nconst memo = $('parse-memo-v1').item.json;\nconst promptResponse = $input.item.json;\nconst systemPrompt = promptResponse.candidates?.[0]?.content?.parts?.[0]?.text || '';\n\nconst agentSpec = {\n  agent_name: `Clara - ${memo.company_name}`,\n  version: 'v1',\n  generated_at: new Date().toISOString(),\n  voice_style: { tone: 'warm, professional', language: 'en-US' },\n  system_prompt: systemPrompt,\n  key_variables: {\n    timezone: memo.business_hours?.timezone,\n    business_hours_start: memo.business_hours?.start,\n    business_hours_end: memo.business_hours?.end,\n    business_days: memo.business_hours?.days,\n    emergency_primary_phone: memo.emergency_routing_rules?.primary?.phone,\n    transfer_timeout_seconds: memo.call_transfer_rules?.timeout_seconds\n  },\n  call_transfer_protocol: {\n    primary_contact: memo.emergency_routing_rules?.primary,\n    secondary_contact: memo.emergency_routing_rules?.secondary,\n    fail_action: memo.emergency_routing_rules?.fallback_message\n  },\n  integration_constraints: memo.integration_constraints || []\n};\n\nreturn [{ json: { memo, agent_spec: agentSpec, account_id: memo.account_id } }];"
+      },
+      "id": "build-agent-spec-v1",
+      "name": "Build Agent Spec v1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1440, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Save outputs to file system (simulated — in production write to Supabase or repo)\n// This node logs what would be saved\n\nconst { memo, agent_spec, account_id } = $input.item.json;\n\nconst outputs = [\n  { path: `outputs/accounts/${account_id}/v1/account_memo.json`, content: memo },\n  { path: `outputs/accounts/${account_id}/v1/agent_spec.json`, content: agent_spec }\n];\n\nconsole.log(`Saving outputs for ${account_id}:`, outputs.map(o => o.path));\n\nreturn [{ json: { saved: outputs.map(o => o.path), account_id } }];"
+      },
+      "id": "save-v1-outputs",
+      "name": "Save v1 Outputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1640, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Onboarding branch — apply updates, generate v2\n// In production: load v1 memo from storage, merge with onboarding data\n\nconst accountId = $input.item.json.account_id;\nconsole.log(`Starting Pipeline B for ${accountId}`);\nreturn [{ json: { account_id: accountId, stage: 'onboarding' } }];"
+      },
+      "id": "start-pipeline-b",
+      "name": "Start Pipeline B",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [840, 400]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge onboarding updates and generate changelog\n// Full implementation handled in pipeline.py\n// This node is a placeholder for the n8n visual flow\n\nconst accountId = $input.item.json.account_id;\nreturn [{ json: { account_id: accountId, status: 'v2_generated', note: 'See pipeline.py for full implementation' } }];"
+      },
+      "id": "generate-v2",
+      "name": "Generate v2 + Changelog",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1040, 400]
+    }
+  ],
+  "connections": {
+    "Start": { "main": [[{ "node": "Discover Accounts", "type": "main", "index": 0 }]] },
+    "Discover Accounts": {
+      "main": [
+        [{ "node": "Read Demo Transcript", "type": "main", "index": 0 }],
+        [{ "node": "Start Pipeline B", "type": "main", "index": 0 }]
+      ]
+    },
+    "Read Demo Transcript": { "main": [[{ "node": "Gemini: Extract Account Memo", "type": "main", "index": 0 }]] },
+    "Gemini: Extract Account Memo": { "main": [[{ "node": "Parse Account Memo v1", "type": "main", "index": 0 }]] },
+    "Parse Account Memo v1": { "main": [[{ "node": "Gemini: Generate Agent Prompt", "type": "main", "index": 0 }]] },
+    "Gemini: Generate Agent Prompt": { "main": [[{ "node": "Build Agent Spec v1", "type": "main", "index": 0 }]] },
+    "Build Agent Spec v1": { "main": [[{ "node": "Save v1 Outputs", "type": "main", "index": 0 }]] },
+    "Save v1 Outputs": { "main": [[{ "node": "Start Pipeline B", "type": "main", "index": 0 }]] },
+    "Start Pipeline B": { "main": [[{ "node": "Generate v2 + Changelog", "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "errorWorkflow": ""
+  },
+  "meta": {
+    "description": "Clara Answers automation pipeline. Processes demo and onboarding transcripts to generate Retell agent configurations.",
+    "note": "Core LLM logic is in /scripts/pipeline.py. This n8n workflow shows the visual flow and can be extended to call the Python scripts via Execute Command nodes, or replicated purely in n8n using HTTP Request nodes to Gemini API."
+  }
+}

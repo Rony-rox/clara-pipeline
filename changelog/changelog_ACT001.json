@@ -1,0 +1,46 @@
+{
+  "account_id": "ACT001",
+  "company_name": "Apex Fire Protection",
+  "changelog_generated_at": "2024-01-25T14:30:00Z",
+  "v1_created_at": "2024-01-25T10:00:00Z",
+  "v2_created_at": "2024-01-25T14:30:00Z",
+  "summary": "6 field(s) updated during onboarding.",
+  "changes": [
+    {
+      "field": "business_hours.notes",
+      "old_value": null,
+      "new_value": "Closed on federal holidays",
+      "reason": "Client stated during onboarding: closed on federal holidays"
+    },
+    {
+      "field": "office_address",
+      "old_value": null,
+      "new_value": "4821 Industrial Blvd, Dallas TX 75201",
+      "reason": "Address provided during onboarding call"
+    },
+    {
+      "field": "emergency_definition",
+      "old_value": ["active water flow from burst or leaking sprinkler head", "fire alarm actively going off"],
+      "new_value": ["active water flow from burst or leaking sprinkler head", "fire alarm actively going off", "fire suppression system that has discharged"],
+      "reason": "Client added suppression system discharge as an emergency trigger"
+    },
+    {
+      "field": "emergency_routing_rules.primary.timeout_seconds",
+      "old_value": 30,
+      "new_value": 45,
+      "reason": "Client requested 45 second timeout — Dave sometimes takes a moment to pick up"
+    },
+    {
+      "field": "emergency_routing_rules.fallback_message",
+      "old_value": "Our team has been notified and someone will follow up with you shortly. Please stay safe.",
+      "new_value": "Our team has been notified and a technician will contact you within 20 minutes. Please stay clear of the affected area.",
+      "reason": "Client provided exact approved wording for transfer failure message"
+    },
+    {
+      "field": "integration_constraints",
+      "old_value": ["Never create sprinkler emergency jobs in ServiceTrade automatically — Dave handles manually"],
+      "new_value": ["Never create ANY jobs in ServiceTrade automatically — all job creation handled manually by team"],
+      "reason": "Client expanded restriction to cover all job types, not just sprinkler"
+    }
+  ]
+}

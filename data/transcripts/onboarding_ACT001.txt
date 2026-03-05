@@ -1,0 +1,31 @@
+ONBOARDING CALL TRANSCRIPT - Account ACT001
+Company: Apex Fire Protection
+Date: 2024-01-25
+
+Onboarding Rep: Let's confirm your configuration. Business hours are Monday–Friday 8am–5pm Central?
+
+Client (Mike): Correct. Oh, also we're closed on federal holidays.
+
+Onboarding Rep: Got it. Emergency contacts — Dave at 214-555-0101 first, then Tom at 214-555-0188?
+
+Client: Yes, but the timeout should be 45 seconds now, not 30. Dave sometimes takes a moment to pick up.
+
+Onboarding Rep: Understood. What should Clara say if both transfers fail?
+
+Client: Say: "Our team has been notified and a technician will contact you within 20 minutes. Please stay clear of the affected area."
+
+Onboarding Rep: For ServiceTrade — no sprinkler jobs created automatically?
+
+Client: Correct. And actually, don't create ANY jobs automatically for us. We'll handle all of that manually.
+
+Onboarding Rep: Any changes to what counts as an emergency?
+
+Client: Add this: a fire suppression system that has discharged counts as an emergency too.
+
+Onboarding Rep: Address for the business?
+
+Client: 4821 Industrial Blvd, Dallas TX 75201.
+
+Onboarding Rep: Anything else?
+
+Client: Make sure Clara identifies herself as "Clara from Apex Fire Protection" not just "Clara."

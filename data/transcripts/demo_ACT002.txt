@@ -1,0 +1,31 @@
+DEMO CALL TRANSCRIPT - Account ACT002
+Company: Guardian Alarm Systems
+Date: 2024-01-12
+
+Sales Rep: Welcome! Tell me about your operation.
+
+Client (Sandra Lee, Owner): We're a small alarm contractor in Phoenix, Arizona. We install and monitor commercial fire and burglar alarms. About 12 technicians. Our problem is we get a flood of calls after hours and we don't have staff to cover them.
+
+Sales Rep: What kind of calls come in after hours?
+
+Client: Real emergencies are when an alarm is actively going off and the business owner doesn't know why — they need someone to walk them through it or dispatch a tech. Also power failures that knock out a panel.
+
+Sales Rep: And the non-emergency ones?
+
+Client: Service requests, wanting to schedule a maintenance visit, billing questions. Those can wait.
+
+Sales Rep: Business hours?
+
+Client: Monday through Saturday, 7am to 6pm, Mountain time.
+
+Sales Rep: Who handles emergency after-hours calls?
+
+Client: We have an on-call rotation. The main number is 602-555-0200. If no answer in 45 seconds, try the backup at 602-555-0250. If that also fails, tell the caller to email urgency@guardianalarm.com and we'll call back within the hour.
+
+Sales Rep: Any software we should know about?
+
+Client: We use ServiceTrade too, but we're fine with jobs being created there for non-emergency scheduling.
+
+Sales Rep: Great. The demo looked good to you?
+
+Client: Yes, I liked how it confirmed the emergency before transferring. That's key for us.

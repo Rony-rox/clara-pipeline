@@ -1,0 +1,79 @@
+ONBOARDING CALL TRANSCRIPT - Account ACT003
+Company: Titan Electrical Services
+Date: 2024-01-29
+
+Onboarding Rep: Confirming hours: Mon–Fri 7am–4:30pm Central, Saturday emergencies only?
+
+Client (James): Yes. Saturday is only for true emergencies — no scheduled work at all.
+
+Onboarding Rep: Emergency routing: 312-555-0300, 60 second timeout, then 312-555-0399?
+
+Client: Correct. Also add a third fallback: if both fail, text 312-555-0399 — our system sends an SMS alert. Tell the caller someone will call within 15 minutes.
+
+Onboarding Rep: No credit card info policy confirmed. Anything else?
+
+Client: Add this: if the caller mentions "electrical fire" or "smoke from panel," Clara should tell them to evacuate and call 911 first before we even try to transfer.
+
+Onboarding Rep: Address?
+
+Client: 800 W Fulton Market, Chicago IL 60607.
+
+Onboarding Rep: No ServiceTrade for you, correct?
+
+Client: Correct. We have our own system. Don't try to integrate.
+
+---
+
+ONBOARDING CALL TRANSCRIPT - Account ACT004
+Company: BlueSky HVAC Solutions
+Date: 2024-01-30
+
+Onboarding Rep: Hours: Mon–Fri 8am–5pm Pacific?
+
+Client (Rachel): Yes. And we're also available for emergencies on Saturdays 9am–2pm.
+
+Onboarding Rep: Emergency contacts: 206-555-0400 then 206-555-0450, 30 second timeout?
+
+Client: Change the timeout to 40 seconds. And add: if both fail, leave a voicemail on 206-555-0400 — the system will auto-alert the on-call tech.
+
+Onboarding Rep: ServiceTrade for non-emergency bookings — still OK?
+
+Client: Yes, and actually, for restaurant clients, flag the job as "Priority" in ServiceTrade.
+
+Onboarding Rep: Address?
+
+Client: 2200 Westlake Ave N, Seattle WA 98109.
+
+Onboarding Rep: Anything else?
+
+Client: Add "refrigeration failure at a food service location" as an emergency — same urgency as HVAC failure.
+
+---
+
+ONBOARDING CALL TRANSCRIPT - Account ACT005
+Company: Pinnacle Sprinkler Co.
+Date: 2024-02-01
+
+Onboarding Rep: Hours: Mon–Fri 8am–5pm Eastern?
+
+Client (Tony): Yes. Also closed on Florida state holidays.
+
+Onboarding Rep: Emergency contacts: 305-555-0500 first, then Maria at 305-555-0550, 30 second timeout?
+
+Client: Yes. If both fail, tell the caller: "Shut off the water supply if safe to do so, and we'll have a technician there within the hour."
+
+Onboarding Rep: Never create sprinkler jobs in ServiceTrade?
+
+Client: Correct. Never. Not even draft ones.
+
+Onboarding Rep: Spanish language support — how should Clara handle that?
+
+Client: If the caller speaks Spanish, Clara should respond in Spanish for the entire call. We have bilingual staff so that's fine.
+
+Onboarding Rep: Address?
+
+Client: 3300 NW 79th Ave, Miami FL 33122.
+
+Onboarding Rep: Anything else?
+
+Client: Add "fire suppression system discharge" as an emergency if not already there.

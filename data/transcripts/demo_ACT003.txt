@@ -1,0 +1,31 @@
+DEMO CALL TRANSCRIPT - Account ACT003
+Company: Titan Electrical Services
+Date: 2024-01-15
+
+Sales Rep: Hi, tell me about your business.
+
+Client (James Ruiz, GM): We do commercial electrical work — new installs, panel upgrades, emergency repairs. Based in Chicago. About 30 electricians. We get calls all day and night for electrical failures at commercial properties.
+
+Sales Rep: What's an emergency for you?
+
+Client: Complete power outages at a business, electrical fires, or exposed live wiring. Those need immediate dispatch.
+
+Sales Rep: Non-emergency?
+
+Client: Quotes for new work, scheduling inspections, routine maintenance. Normal stuff.
+
+Sales Rep: Hours?
+
+Client: Monday to Friday, 7am to 4:30pm Central time. We do have Saturday emergency coverage but no scheduled work.
+
+Sales Rep: Routing for emergencies?
+
+Client: Call our dispatch line: 312-555-0300. If no answer in 60 seconds, call the on-call electrician at 312-555-0399. If neither, apologize and let them know someone will call back within 15 minutes.
+
+Sales Rep: Software?
+
+Client: We use our own internal system, not ServiceTrade.
+
+Sales Rep: Anything else?
+
+Client: Don't take credit card info over the phone ever. Security policy.

@@ -1,0 +1,58 @@
+{
+  "account_id": "ACT001",
+  "company_name": "Apex Fire Protection",
+  "business_hours": {
+    "days": "Monday-Friday",
+    "start": "08:00",
+    "end": "17:00",
+    "timezone": "America/Chicago",
+    "notes": "Closed on federal holidays"
+  },
+  "office_address": "4821 Industrial Blvd, Dallas TX 75201",
+  "services_supported": [
+    "sprinkler installation",
+    "fire alarm systems",
+    "annual inspections"
+  ],
+  "emergency_definition": [
+    "active water flow from burst or leaking sprinkler head",
+    "fire alarm actively going off",
+    "fire suppression system that has discharged"
+  ],
+  "emergency_routing_rules": {
+    "primary": {
+      "name": "Dave (Dispatcher)",
+      "phone": "214-555-0101",
+      "timeout_seconds": 45
+    },
+    "secondary": {
+      "name": "Tom (Field Supervisor)",
+      "phone": "214-555-0188",
+      "timeout_seconds": 45
+    },
+    "fallback_message": "Our team has been notified and a technician will contact you within 20 minutes. Please stay clear of the affected area."
+  },
+  "non_emergency_routing_rules": {
+    "action": "collect_details",
+    "notes": "Inspection scheduling, quotes, general questions — hold for business hours callback"
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 45,
+    "retry_count": 1,
+    "fail_message": "Our team has been notified and a technician will contact you within 20 minutes. Please stay clear of the affected area."
+  },
+  "integration_constraints": [
+    "Never create ANY jobs in ServiceTrade automatically — all job creation handled manually by team"
+  ],
+  "after_hours_flow_summary": "Greet caller, identify emergency vs non-emergency. If emergency, collect name/number/address and transfer to Dave (45s timeout) then Tom. If both fail, deliver exact fallback message. Non-emergency: collect details, confirm business hours callback.",
+  "office_hours_flow_summary": "Greet as Clara from Apex Fire Protection, ask purpose, collect name and number, route to appropriate department or take message.",
+  "special_instructions": [
+    "Agent should use a natural, non-robotic tone",
+    "Clara must identify herself as 'Clara from Apex Fire Protection' — not just 'Clara'"
+  ],
+  "questions_or_unknowns": [],
+  "notes": "Client updated timeout to 45s, confirmed exact fallback message wording, added suppression discharge as emergency trigger, restricted all ServiceTrade job creation.",
+  "pipeline_version": "v2",
+  "created_at": "2024-01-25T10:00:00Z",
+  "updated_at": "2024-01-25T14:30:00Z"
+}
